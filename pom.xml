@@ -29,6 +29,8 @@
 	<properties>
 		<java.version>17</java.version>
 	</properties>
+
+	<!-- DEPENDÊNCIAS -->
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -74,8 +76,29 @@
 		    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
 		    <version>3.1.0</version>
 		</dependency>
+
+		<!-- SEGURANÇA  -->
+		<!-- 
+		    devido a dependencia "spring-boot-starter-security", o Spring Boot gera uma senha de segurança aleatória para o usuário "user" no console de inicialização da aplicação.
+			"Using generated security password: 59afac0f-4163-4218-aada-6ab19401a1dd
+			This generated password is for development use only. Your security configuration must be updated before running your application in production."
+		 -->
+		<!-- Spring Security para autenticação e criptografia -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
+		<!-- Biblioteca para gerar e validar o Token JWT -->
+		<dependency>
+			<groupId>com.auth0</groupId>
+			<artifactId>java-jwt</artifactId>
+			<version>4.4.0</version>
+		</dependency>
 	</dependencies>
 
+	
+	<!-- BUILD -->
 	<build>
 		<plugins>
 			<plugin>
