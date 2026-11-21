@@ -8,8 +8,9 @@ import java.util.List;
 
 
 /**
- * Este DTO é usado para receber os dados do pedido enviado pelo cliente. Ou seja, é o que é API recebe do cliente.
  * PedidoRequestDTO
+ * 
+ * Este DTO é usado para receber os dados do pedido enviado pelo cliente. Ou seja, é o que é API recebe do cliente. 
  * @param clienteId
  * @param unidadeId
  * @param canalPedido

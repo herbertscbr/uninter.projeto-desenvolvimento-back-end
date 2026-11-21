@@ -3,9 +3,17 @@ package com.uninter.ads.back_end.application.service;
 
 import com.uninter.ads.back_end.api.dto.ItemPedidoRequestDTO;
 import com.uninter.ads.back_end.api.dto.PedidoRequestDTO;
-import com.uninter.ads.back_end.domain.entity.*;
+import com.uninter.ads.back_end.domain.entity.Pedido;
+import com.uninter.ads.back_end.domain.entity.ItemPedido;
+//  entidades
+import com.uninter.ads.back_end.domain.entity.Usuario;
+import com.uninter.ads.back_end.domain.entity.Unidade;
+import com.uninter.ads.back_end.domain.entity.Pagamento;
+import com.uninter.ads.back_end.domain.entity.Produto;
+// enums
 import com.uninter.ads.back_end.domain.enums.StatusPagamentoEnum;
 import com.uninter.ads.back_end.domain.enums.StatusPedidoEnum;
+
 import com.uninter.ads.back_end.infrastructure.integration.MockPagamentoService;
 import com.uninter.ads.back_end.infrastructure.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -84,4 +92,6 @@ public class PedidoService extends GenericService<Pedido, Long> {
         // 6. Salva o pedido (o cascade no Pedido salva os Itens automaticamente)
         return repository.save(pedido);
     }
+
+    // Outros endpoints (findAll, findById, etc) dá pra colocar usando o pedidoService genérico.
 }
