@@ -64,6 +64,8 @@ public class UsuarioService extends GenericService<Usuario, Long> {
 	            .orElseThrow(() -> new RuntimeException("Usuario não encontrada"));
 	        
 	    itemFind.setNome(itemAtualizado.getNome());
+		itemFind.setEmail(itemAtualizado.getEmail());
+		itemFind.setPerfil(itemAtualizado.getPerfil());
     	return repository.save(itemFind); // ou create(itemFind)
 	}
 
