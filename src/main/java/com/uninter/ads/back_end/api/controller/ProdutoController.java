@@ -84,6 +84,11 @@ public class ProdutoController {
 		return service.findAll(); //return repository.findAll();
 	}*/
 
+    /**
+     * findAll
+     * se não houver produtos, a API deve retornar uma lista vazia ([]) com status 200 OK. Isso é o padrão REST
+     * @return List<ProdutoResponseDTO>
+     */
     @GetMapping // com DTO
     public List<ProdutoResponseDTO> findAll() {
       List<Produto> produtos = service.findAll();
@@ -100,6 +105,12 @@ public class ProdutoController {
 				.orElse(ResponseEntity.notFound().build());// build -> sem corpo
 	}*/
 
+    /**
+     * findById
+     * se não houver produto com o id informado, a API deve retornar status 404 Not Found. Isso é o padrão REST
+     * @param id
+     * @return
+     */
     @GetMapping("/{id}") // com DTO
     public ResponseEntity<ProdutoResponseDTO> findById(@PathVariable Long id) {
         return service.findById(id)
@@ -113,6 +124,12 @@ public class ProdutoController {
 		//return ResponseEntity.ok().build(); // build -> sem corpo
 		return ResponseEntity.ok(Map.of("message", "Produto deletado com sucesso"));
 	}
+    
+    /*@DeleteMapping("/{id}") // padrão rest
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build(); // Retorna 204 No Content
+    }*/
 	
 	
 	
