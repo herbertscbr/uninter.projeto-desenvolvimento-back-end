@@ -2,7 +2,6 @@ package com.uninter.ads.back_end.api.controller;
 
 import java.net.URI;
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -16,8 +15,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.uninter.ads.back_end.api.dto.ProdutoRequestDTO;
-import com.uninter.ads.back_end.api.dto.ProdutoResponseDTO;
 import com.uninter.ads.back_end.api.dto.UnidadeRequestDTO;
 import com.uninter.ads.back_end.api.dto.UnidadeResponseDTO;
 import com.uninter.ads.back_end.application.service.UnidadeService;
@@ -46,9 +43,7 @@ public class UnidadeController {
         Unidade itemCriado = service.create(entidade);
 
         // Converte a Entidade salva para o DTO de resposta
-        UnidadeResponseDTO dtoResponse = new UnidadeResponseDTO(
-                itemCriado.getId(), itemCriado.getNome(), itemCriado.getEndereco()
-        );
+        UnidadeResponseDTO dtoResponse = UnidadeResponseDTO.fromEntity(itemCriado);
 
         // Boa prática REST: retornar 201 Created com a URI do recurso criado
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
@@ -67,9 +62,7 @@ public class UnidadeController {
 		Unidade updated = service.update(id, entidade);
 
         // Converte para DTO de resposta
-        UnidadeResponseDTO response = new UnidadeResponseDTO(
-                updated.getId(), updated.getNome(), updated.getEndereco()
-        );
+        UnidadeResponseDTO response = UnidadeResponseDTO.fromEntity(updated);
 
         return ResponseEntity.ok(response);
     }
@@ -79,7 +72,7 @@ public class UnidadeController {
       List<Unidade> unidades = service.findAll();
     
       return unidades.stream() // Converte a lista de Entidades para lista de DTOs
-          .map(u -> new UnidadeResponseDTO(u.getId(), u.getNome(), u.getEndereco()))
+          .map(UnidadeResponseDTO::fromEntity)
           .toList();
     }
 	
@@ -87,7 +80,7 @@ public class UnidadeController {
     @GetMapping("/{id}") // com DTO
     public ResponseEntity<UnidadeResponseDTO> findById(@PathVariable Long id) {
         return service.findById(id)
-          .map(u -> ResponseEntity.ok(new UnidadeResponseDTO(u.getId(), u.getNome(), u.getEndereco())))
+          .map(u -> ResponseEntity.ok( UnidadeResponseDTO.fromEntity(u)) )
           .orElse(ResponseEntity.notFound().build());
     }
 	

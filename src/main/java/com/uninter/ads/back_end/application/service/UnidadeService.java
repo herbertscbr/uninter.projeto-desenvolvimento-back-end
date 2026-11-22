@@ -50,6 +50,8 @@ public class UnidadeService extends GenericService<Unidade, Long> {
 	            .orElseThrow(() -> new RuntimeException("Unidade não encontrada"));
 	        
 	    itemFind.setNome(itemAtualizado.getNome());
+		itemFind.setEndereco(itemAtualizado.getEndereco());
+
     	return repository.save(itemFind); // ou create(itemFind)
 	}
 
