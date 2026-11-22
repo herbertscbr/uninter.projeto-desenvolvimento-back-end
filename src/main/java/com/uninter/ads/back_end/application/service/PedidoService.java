@@ -10,12 +10,16 @@ import com.uninter.ads.back_end.domain.entity.Usuario;
 import com.uninter.ads.back_end.domain.entity.Unidade;
 import com.uninter.ads.back_end.domain.entity.Pagamento;
 import com.uninter.ads.back_end.domain.entity.Produto;
+import com.uninter.ads.back_end.domain.enums.CanalPedidoEnum;
 // enums
 import com.uninter.ads.back_end.domain.enums.StatusPagamentoEnum;
 import com.uninter.ads.back_end.domain.enums.StatusPedidoEnum;
 
 import com.uninter.ads.back_end.infrastructure.integration.MockPagamentoService;
 import com.uninter.ads.back_end.infrastructure.repository.*;
+
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
@@ -30,6 +34,7 @@ public class PedidoService extends GenericService<Pedido, Long> {
     @Autowired private ProdutoRepository produtoRepository;
     @Autowired private PagamentoRepository pagamentoRepository;
     @Autowired private MockPagamentoService mockPagamentoService;
+    @Autowired private PedidoRepository pedidoRepository;
 
     @Autowired
     public PedidoService(JpaRepository<Pedido, Long> repository) {
@@ -39,7 +44,7 @@ public class PedidoService extends GenericService<Pedido, Long> {
     // Método principal que orquestra a criação do pedido
     public Pedido criarPedido(PedidoRequestDTO dto) {
         
-        // 1. Busca as entidades básicas
+        // 1. Busca as entidades básicas OU lança exceção se não encontradas
         Usuario cliente = usuarioRepository.findById(dto.clienteId())
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
                 
@@ -92,6 +97,16 @@ public class PedidoService extends GenericService<Pedido, Long> {
         // 6. Salva o pedido (o cascade no Pedido salva os Itens automaticamente)
         return repository.save(pedido);
     }
+
+    
+    
+    public List<Pedido> findAll(CanalPedidoEnum canalPedido) {
+        if (canalPedido == null) {
+            return super.findAll();
+        }
+        return pedidoRepository.findByCanalPedido(canalPedido);
+    }
+
 
     // Outros endpoints (findAll, findById, etc) dá pra colocar usando o pedidoService genérico.
 }
