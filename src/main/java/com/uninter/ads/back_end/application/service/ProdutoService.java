@@ -3,7 +3,6 @@ package com.uninter.ads.back_end.application.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
-//import com.uninter.ads.back_end.api.dto.ProdutoRequestDTO;
 import com.uninter.ads.back_end.domain.entity.Produto;
 
 
@@ -16,6 +15,11 @@ import com.uninter.ads.back_end.domain.entity.Produto;
 @Service
 public class ProdutoService extends GenericService<Produto, Long> {
 	
+	/**
+	 * Construtor ProdutoService
+	 * 
+	 * @param repository
+	 */
 	@Autowired
 	public ProdutoService(JpaRepository<Produto, Long> repository) {
 		super(repository);// Passa o repository para o pai (GenericService) para que ele possa usar os métodos do JpaRepository
@@ -24,7 +28,7 @@ public class ProdutoService extends GenericService<Produto, Long> {
     /**
      * Atualiza um produto existente com base no ID fornecido.
      * @param id
-     * @param produto
+     * @param Produto
      * @return
      */
 	public Produto update(Long id, Produto itemAtualizado) {
@@ -38,8 +42,8 @@ public class ProdutoService extends GenericService<Produto, Long> {
 	}
 	
 	/**
-	 * Cria um novo produto com base no DTO fornecido.
-	 * @param dto
+	 * Cria um novo produto com base no Produto fornecido.
+	 * @param Produto
 	 * @return Produto
 	 */
 	public Produto create(Produto produto) {

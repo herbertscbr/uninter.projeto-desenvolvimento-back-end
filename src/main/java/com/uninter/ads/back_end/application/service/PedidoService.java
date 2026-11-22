@@ -25,6 +25,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * 
+ * classe PedidoService
+ * responsável por coordenar o processo, enquanto a entidade Pedido executa comportamentos próprios do pedido.
+ */
 @Service
 @Transactional
 public class PedidoService extends GenericService<Pedido, Long> {
@@ -69,7 +74,7 @@ public class PedidoService extends GenericService<Pedido, Long> {
 
             ItemPedido item = new ItemPedido();
             item.setProduto(produto);
-            item.setQuantidade(itemDto.quantidade());
+            item.setQuantidade(itemDto.quantidade());  // quantidade vem do pedido do cliente
             item.setPrecoUnitario(produto.getPreco()); // Pega o preço direto do banco por segurança
 
             // O método adicionarItem já calcula o valorTotal do pedido

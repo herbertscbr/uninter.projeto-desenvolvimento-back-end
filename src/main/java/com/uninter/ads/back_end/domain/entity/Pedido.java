@@ -67,6 +67,7 @@ public class Pedido extends AbstractEntity<Long> {
         item.setPedido(this);
         this.valorTotal = this.valorTotal.add(item.getPrecoUnitario().multiply(new BigDecimal(item.getQuantidade())));
     }
+    //OBS: DDD não significa colocar todas as regras nas entidades. Algumas regras poderiam pertencer a "serviços de domínio", especialmente quando envolvem mais de uma entidade ou agregado.
 
 
 
