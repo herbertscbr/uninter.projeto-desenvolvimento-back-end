@@ -1,23 +1,104 @@
 package com.uninter.ads.back_end.api.exception;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
-/*import java.time.LocalDateTime;
-import java.util.LinkedHashMap;
-import java.util.Map;*/
-
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.FieldError;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
+
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    // Record para padronizar o JSON de erro da API
+    public record ErroPadrao(
+            LocalDateTime timestamp,
+            Integer status,
+            String mensagem,
+            List<String> detalhes
+    ) {
+        // ..
+    }
+
+    // 1. ERROS DE VALIDAÇÃO (@Valid) - Ex: campo em branco, tamanho maior ou menor que esperado
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErroPadrao> handleValidationExceptions(MethodArgumentNotValidException ex) {
+        List<String> detalhes = ex.getFieldErrors().stream()
+                .map(erro -> erro.getField() + ": " + erro.getDefaultMessage())
+                .toList();
+                
+        ErroPadrao erro = new ErroPadrao(
+                LocalDateTime.now(),
+                HttpStatus.BAD_REQUEST.value(),
+                "Erro de validação nos campos enviados.",
+                detalhes
+        );
+        return ResponseEntity.badRequest().body(erro);
+    }
+
+    // 2. ERROS DE CONVERSÃO DE JSON/ENUM - Ex: digitar "TOTEM_ERRADO" no canalPedido
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErroPadrao> handleEnumValidation(HttpMessageNotReadableException ex) {
+        ErroPadrao erro = new ErroPadrao(
+                LocalDateTime.now(),
+                HttpStatus.BAD_REQUEST.value(),
+                "Valor inválido enviado. Verifique se o CanalPedido ou Status estão corretos.",
+                List.of(ex.getMostSpecificCause().getMessage())
+        );
+        return ResponseEntity.badRequest().body(erro);
+    }
+
+    // 3. REGRAS DE NEGÓCIO (RuntimeException) - Ex: "Produto não encontrado"
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<ErroPadrao> handleRuntimeException(RuntimeException ex) {
+        // Retorna 404 (Not Found) se a mensagem tiver "não encontrado", senão retorna 400 (Bad Request) ou 422
+        HttpStatus status = ex.getMessage().contains("não encontrado") ? HttpStatus.NOT_FOUND : HttpStatus.UNPROCESSABLE_ENTITY;
+
+        ErroPadrao erro = new ErroPadrao(
+                LocalDateTime.now(),
+                status.value(),
+                ex.getMessage(), // A sua mensagem personalizada ("Cliente não encontrado")
+                List.of() // Sem detalhes técnicos
+        );
+        return ResponseEntity.status(status).body(erro);
+    }
+
+    // 4. ERROS DE BANCO (unique, not null, etc.)
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErroPadrao> handleDataIntegrityViolation(DataIntegrityViolationException ex) {
+        ErroPadrao erro = new ErroPadrao(
+                LocalDateTime.now(),
+                HttpStatus.CONFLICT.value(),
+                "Já existe um registro com este valor no banco de dados.",
+                List.of() // Esconde a mensagem feia do banco
+        );
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(erro);
+    }
+
+    // 5. ERRO GENÉRICO (Qualquer outro erro 500 não mapeado)
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErroPadrao> handleGenericException(Exception ex) {
+        ErroPadrao erro = new ErroPadrao(
+                LocalDateTime.now(),
+                HttpStatus.INTERNAL_SERVER_ERROR.value(),
+                "Ocorreu um erro interno inesperado no servidor. Tente novamente mais tarde.",
+                List.of()
+        );
+        // Aqui você pode usar um log (ex: ex.printStackTrace()) para ver o erro no console
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(erro);
+    }
+
     
-	// 1. ERROS DE VALIDAÇÃO (@Valid)
+}
+
+// outras formas que eu havia tratado os erros. Mas o ExceptionHandler seria primordial em uma cenário de um "tratamento único" para erros 500.
+/*
+// 1. ERROS DE VALIDAÇÃO (@Valid)
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<List<DadosErroValidacao>> handleValidationExceptions(MethodArgumentNotValidException ex) {
         var erros = ex.getFieldErrors();
@@ -44,11 +125,7 @@ public class GlobalExceptionHandler {
     
     // Record para mensagem simples
     private record MensagemErro(String mensagem) {
-    }
-    
-
-}
-
+    }*/
 
 // Tratamento específico para erros de validação
 /*@ExceptionHandler(MethodArgumentNotValidException.class)
