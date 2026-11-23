@@ -1,0 +1,515 @@
+{
+	"info": {
+		"_postman_id": "116cf53e-46b7-430a-8061-01ea05a2a4cb",
+		"name": "_Uninter - ADS - Projeto BackEnd",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "PRODUTOS",
+			"item": [
+				{
+					"name": "post - cadastra",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"CusCuz 3\",\n    \"preco\": 100.00,\n    \"disponivel\": true \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/produtos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos"
+							]
+						},
+						"description": "🔹 POST - Criar Produto\nhttp\n\n=> POST http://localhost:8080/api/produtos\nContent-Type: application/json\n{\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (200 OK):\njson\n\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (400 Bad Request):\n{\n    \"timestamp\": \"2026-08-16T22:30:00\",\n    \"status\": 400,\n    \"error\": \"Erro de validação\",\n    \"errors\": {\n        \"nome\": \"Nome do Produto é obrigatório\"\n    }\n}"
+					},
+					"response": []
+				},
+				{
+					"name": "put - altera",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"Cuscuz 3.1 \",\n    \"preco\": 99.00,\n    \"disponivel\": true \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/produtos/4",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos",
+								"4"
+							]
+						},
+						"description": "🔹 POST - Criar Produto\nhttp\n\n=> POST http://localhost:8080/api/produtos\nContent-Type: application/json\n{\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (200 OK):\njson\n\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (400 Bad Request):\n{\n    \"timestamp\": \"2026-08-16T22:30:00\",\n    \"status\": 400,\n    \"error\": \"Erro de validação\",\n    \"errors\": {\n        \"nome\": \"Nome do Produto é obrigatório\"\n    }\n}"
+					},
+					"response": []
+				},
+				{
+					"name": "get - busca todos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/produtos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos"
+							]
+						},
+						"description": "🔹 GET - Listar Todos\n\nGET http://localhost:8080/api/produtos\n\nResposta (200 OK):\n[\n    {\n        \"id\": 1,\n        \"nome\": \"Admirável Mundo Novo\",\n        \"preco\": 50.00,\n        \"estoque\": true\n    },\n    {\n        \"id\": 2,\n        \"nome\": \"1984\",\n        \"preco\": 45.90,\n        \"estoque\": false\n    }\n]"
+					},
+					"response": []
+				},
+				{
+					"name": "get - busca por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/produtos/4",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos",
+								"4"
+							]
+						},
+						"description": "🔹 GET - Buscar por ID\n\n=> GET http://localhost:8080/api/produtos/1\n\n- Resposta (200 OK):\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n- Resposta (404 Not Found)"
+					},
+					"response": []
+				},
+				{
+					"name": "delete - apaga um registro",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/produtos/4",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos",
+								"4"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "UNIDADES",
+			"item": [
+				{
+					"name": "post - cadastra",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"Unidade 2\",\n    \"endereco\": \"_Av. Sete de Setembro, 4228 - Batel, Curitiba - PR\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/unidades",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"unidades"
+							]
+						},
+						"description": "🔹 POST - Criar Produto\nhttp\n\n=> POST http://localhost:8080/api/produtos\nContent-Type: application/json\n{\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (200 OK):\njson\n\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (400 Bad Request):\n{\n    \"timestamp\": \"2026-08-16T22:30:00\",\n    \"status\": 400,\n    \"error\": \"Erro de validação\",\n    \"errors\": {\n        \"nome\": \"Nome do Produto é obrigatório\"\n    }\n}"
+					},
+					"response": []
+				},
+				{
+					"name": "put - altera",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"Unidade 3\",\n    \"endereco\": \"Av. 7 de Setembro, 4228 - Batel, Curitiba - PR__\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/unidades/3",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"unidades",
+								"3"
+							]
+						},
+						"description": "🔹 POST - Criar Produto\nhttp\n\n=> POST http://localhost:8080/api/produtos\nContent-Type: application/json\n{\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (200 OK):\njson\n\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (400 Bad Request):\n{\n    \"timestamp\": \"2026-08-16T22:30:00\",\n    \"status\": 400,\n    \"error\": \"Erro de validação\",\n    \"errors\": {\n        \"nome\": \"Nome do Produto é obrigatório\"\n    }\n}"
+					},
+					"response": []
+				},
+				{
+					"name": "get - busca todos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/unidades",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"unidades"
+							]
+						},
+						"description": "🔹 GET - Listar Todos\n\nGET http://localhost:8080/api/produtos\n\nResposta (200 OK):\n[\n    {\n        \"id\": 1,\n        \"nome\": \"Admirável Mundo Novo\",\n        \"preco\": 50.00,\n        \"estoque\": true\n    },\n    {\n        \"id\": 2,\n        \"nome\": \"1984\",\n        \"preco\": 45.90,\n        \"estoque\": false\n    }\n]"
+					},
+					"response": []
+				},
+				{
+					"name": "get - busca por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/unidades/2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"unidades",
+								"2"
+							]
+						},
+						"description": "🔹 GET - Buscar por ID\n\n=> GET http://localhost:8080/api/produtos/1\n\n- Resposta (200 OK):\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n- Resposta (404 Not Found)"
+					},
+					"response": []
+				},
+				{
+					"name": "delete - apaga um registro",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/unidades/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"unidades",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "USUÁRIOS",
+			"item": [
+				{
+					"name": "post - cadastra",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"Daniel Souza\",\n    \"email\": \"herbertdcscbr@gmail.com\",\n    \"senha\": \"123456\",\n    \"perfil\": \"CLIENTE\",\n    \"consentimentoLgpd\": true\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios"
+							]
+						},
+						"description": "🔹 POST - Criar Produto\nhttp\n\n=> POST http://localhost:8080/api/produtos\nContent-Type: application/json\n{\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (200 OK):\njson\n\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (400 Bad Request):\n{\n    \"timestamp\": \"2026-08-16T22:30:00\",\n    \"status\": 400,\n    \"error\": \"Erro de validação\",\n    \"errors\": {\n        \"nome\": \"Nome do Produto é obrigatório\"\n    }\n}"
+					},
+					"response": []
+				},
+				{
+					"name": "put - altera",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"Daniel Carlos de SouzA\",\n    \"email\": \"herbertdcscbr@gmail.com\",\n    \"senha\": \"123456\",\n    \"perfil\": \"CLIENTE\",\n    \"consentimentoLgpd\": true\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios/4",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios",
+								"4"
+							]
+						},
+						"description": "🔹 POST - Criar Produto\nhttp\n\n=> POST http://localhost:8080/api/produtos\nContent-Type: application/json\n{\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (200 OK):\njson\n\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (400 Bad Request):\n{\n    \"timestamp\": \"2026-08-16T22:30:00\",\n    \"status\": 400,\n    \"error\": \"Erro de validação\",\n    \"errors\": {\n        \"nome\": \"Nome do Produto é obrigatório\"\n    }\n}"
+					},
+					"response": []
+				},
+				{
+					"name": "get - busca todos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios"
+							]
+						},
+						"description": "🔹 GET - Listar Todos\n\nGET http://localhost:8080/api/produtos\n\nResposta (200 OK):\n[\n    {\n        \"id\": 1,\n        \"nome\": \"Admirável Mundo Novo\",\n        \"preco\": 50.00,\n        \"estoque\": true\n    },\n    {\n        \"id\": 2,\n        \"nome\": \"1984\",\n        \"preco\": 45.90,\n        \"estoque\": false\n    }\n]"
+					},
+					"response": []
+				},
+				{
+					"name": "get - busca por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios/2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios",
+								"2"
+							]
+						},
+						"description": "🔹 GET - Buscar por ID\n\n=> GET http://localhost:8080/api/produtos/1\n\n- Resposta (200 OK):\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n- Resposta (404 Not Found)"
+					},
+					"response": []
+				},
+				{
+					"name": "delete - apaga um registro",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "PEDIDOS",
+			"item": [
+				{
+					"name": "post - cadastra",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"clienteId\": 2,\n  \"unidadeId\": 2,\n  \"canalPedido\": \"TOTEM\",\n  \"itens\": [\n    { \"produtoId\": 2, \"quantidade\": 1 },\n    { \"produtoId\": 3, \"quantidade\": 1 }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/pedidos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"pedidos"
+							]
+						},
+						"description": "🔹 POST - Criar Produto\nhttp\n\n=> POST http://localhost:8080/api/produtos\nContent-Type: application/json\n{\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (200 OK):\njson\n\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (400 Bad Request):\n{\n    \"timestamp\": \"2026-08-16T22:30:00\",\n    \"status\": 400,\n    \"error\": \"Erro de validação\",\n    \"errors\": {\n        \"nome\": \"Nome do Produto é obrigatório\"\n    }\n}"
+					},
+					"response": []
+				},
+				{
+					"name": "patch - altera status",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \"novoStatus\": \"EM_PREPARO\" }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/pedidos/1/status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"pedidos",
+								"1",
+								"status"
+							]
+						},
+						"description": "🔹 POST - Criar Produto\nhttp\n\n=> POST http://localhost:8080/api/produtos\nContent-Type: application/json\n{\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (200 OK):\njson\n\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (400 Bad Request):\n{\n    \"timestamp\": \"2026-08-16T22:30:00\",\n    \"status\": 400,\n    \"error\": \"Erro de validação\",\n    \"errors\": {\n        \"nome\": \"Nome do Produto é obrigatório\"\n    }\n}"
+					},
+					"response": []
+				},
+				{
+					"name": "get - busca todos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/pedidos?canalPedido=TOTEM",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"pedidos"
+							],
+							"query": [
+								{
+									"key": "canalPedido",
+									"value": "TOTEM"
+								}
+							]
+						},
+						"description": "🔹 GET - Listar Todos\n\nGET http://localhost:8080/api/produtos\n\nResposta (200 OK):\n[\n    {\n        \"id\": 1,\n        \"nome\": \"Admirável Mundo Novo\",\n        \"preco\": 50.00,\n        \"estoque\": true\n    },\n    {\n        \"id\": 2,\n        \"nome\": \"1984\",\n        \"preco\": 45.90,\n        \"estoque\": false\n    }\n]"
+					},
+					"response": []
+				},
+				{
+					"name": "get - busca por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/pedidos/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"pedidos",
+								"1"
+							]
+						},
+						"description": "🔹 GET - Buscar por ID\n\n=> GET http://localhost:8080/api/produtos/1\n\n- Resposta (200 OK):\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n- Resposta (404 Not Found)"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
