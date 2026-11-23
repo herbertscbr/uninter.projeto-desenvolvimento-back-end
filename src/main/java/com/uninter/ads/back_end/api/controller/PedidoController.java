@@ -1,14 +1,12 @@
 package com.uninter.ads.back_end.api.controller;
 
 import com.uninter.ads.back_end.api.dto.PedidoRequestDTO;
+import com.uninter.ads.back_end.api.dto.PedidoRequestDTOAtualizaStatus;
 import com.uninter.ads.back_end.api.dto.PedidoResponseDTO;
-import com.uninter.ads.back_end.api.dto.ProdutoResponseDTO;
 import com.uninter.ads.back_end.application.service.PedidoService;
 import com.uninter.ads.back_end.domain.entity.Pedido;
 import com.uninter.ads.back_end.domain.enums.CanalPedidoEnum;
-
 import jakarta.validation.Valid;
-
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,47 +18,56 @@ import org.springframework.web.bind.annotation.*;
 public class PedidoController {
 
     @Autowired
-    private PedidoService pedidoService;
+    private PedidoService service;
 
     @PostMapping
-    public ResponseEntity<?> criarPedido(@Valid @RequestBody PedidoRequestDTO dto) {
+    public ResponseEntity<?> create(@Valid @RequestBody PedidoRequestDTO dto) {
         // Chama o Service que orquestra tudo (busca, calcula, chama mock e salva)
-        Pedido pedido = pedidoService.criarPedido(dto);
+        Pedido itemCriado = service.criarPedido(dto);
         
         // Monta o DTO de resposta para não expor a entidade inteira
-        PedidoResponseDTO response = new PedidoResponseDTO(
-                pedido.getId(),
-                pedido.getStatus().name(),
-                pedido.getCanalPedido().name(),
-                pedido.getValorTotal()
-        );
+        PedidoResponseDTO response = PedidoResponseDTO.fromEntity(itemCriado);
 
         return ResponseEntity.status(201).body(response);
     }
     
-    // Outros endpoints (findAll, findById, etc)  pode ser colocar usando o pedidoService genérico
 
-    // GET /pedidos?canalPedido=TOTEM
+    // GET /pedidos?canalPedido=TOTEM (opcional)
     @GetMapping
     public List<PedidoResponseDTO> findAll(@RequestParam(required = false) CanalPedidoEnum canalPedido) {
         // O Service resolve a lógica do nulo
-        List<Pedido> pedidos = pedidoService.findAll(canalPedido);
+        List<Pedido> pedidos = service.findAll(canalPedido);
         
         // Converte para DTO
         return  pedidos.stream()
-                .map(p -> new PedidoResponseDTO(
-                        p.getId(), 
-                        p.getStatus().name(), 
-                        p.getCanalPedido().name(), 
-                        p.getValorTotal()
-                )).toList();
-                
-        
+                .map(PedidoResponseDTO::fromEntity)
+                .toList();
+    }
+	
+
+    @GetMapping("/{id}") // com DTO
+    public ResponseEntity<PedidoResponseDTO> findById(@PathVariable Long id) {
+        return service.findById(id)
+          .map(u -> ResponseEntity.ok( PedidoResponseDTO.fromEntity(u)) )
+          .orElse(ResponseEntity.notFound().build());
     }
 
-    /*@GetMapping(path = { "/{id}" })
-	public ResponseEntity<?> findById(@PathVariable Long id) {
-		return pedidoService.findById(id).map(record -> ResponseEntity.ok().body(record))
-				.orElse(ResponseEntity.notFound().build());// build -> sem corpo
-	}*/
+
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<PedidoResponseDTO> atualizarStatus(
+            @PathVariable Long id, 
+            @Valid @RequestBody PedidoRequestDTOAtualizaStatus dtoRequest) {
+        
+        
+        Pedido pedidoAtualizado = service.atualizarStatus(id, dtoRequest.novoStatus());
+        
+        return ResponseEntity.ok(PedidoResponseDTO.fromEntity(pedidoAtualizado));
+    }
+
+
+    /*@DeleteMapping("/{id}") // não será implemetnado, pois não faz sentido deletar um pedido, mas sim atualizar o status para CANCELADO.
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build(); //seguindo padrão rest Retorna "204 No Content".
+    }*/
 }

@@ -1,7 +1,6 @@
 package com.uninter.ads.back_end.api.dto;
 
-
-
+import com.uninter.ads.back_end.domain.entity.Pedido;
 
 /**
  * PedidoResponseDTO
@@ -20,5 +19,18 @@ public record PedidoResponseDTO(
         String canalPedido,
         java.math.BigDecimal valorTotal
 ) {
-    // 
+    /**
+     * Converte uma entidade Pedido em um DTO PedidoResponseDTO.
+     *
+     * @param pedido A entidade Pedido a ser convertida.
+     * @return Um objeto PedidoResponseDTO contendo os dados do pedido.
+     */
+   public static PedidoResponseDTO fromEntity(Pedido pedido) {
+    return new PedidoResponseDTO(
+            pedido.getId(),
+            pedido.getStatus().name(),
+            pedido.getCanalPedido().name(),
+            pedido.getValorTotal()
+    );
+   } 
 }

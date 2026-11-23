@@ -46,7 +46,33 @@ public class PedidoService extends GenericService<Pedido, Long> {
         super(repository);
     }
 
-    // Método principal que orquestra a criação do pedido
+    
+    /**
+     * criarPedido
+     * Como não é uma crud simples, optou-se por criar um método com um nome diferente de 'create'
+     * Cria um novo pedido com base nos dados fornecidos no DTO.
+     * Este método realiza as seguintes etapas:
+     *   1. Busca as entidades básicas (Cliente, Unidade) ou lança exceção se não encontradas.
+     *   2. Instancia o Pedido e define os dados básicos.
+     *   3. Processa os itens do pedido, buscando cada produto e validando sua disponibilidade.
+     *   4. Integração com o Mock de Pagamento para processar o pagamento.
+     *   5. Registra o Pagamento e atualiza o status do Pedido.
+     *   6. Salva o Pedido no banco de dados.
+     *   7. Salva o Pagamento no banco de dados.
+     *   8. Retorna o pedido salvo.
+     *  exemplo JSON de Pedido:
+     *   {
+     *       "clienteId": 2,
+     *       "unidadeId": 2,
+     *       "canalPedido": "TOTEM",
+     *       "itens": [ // -> correspondendte ao DTO ItemPedidoRequestDTO
+     *           { "produtoId": 2, "quantidade": 1 },
+     *           { "produtoId": 3, "quantidade": 1 }
+     *       ]
+     *  }
+     * @param PedidoRequestDTO
+     * @return
+     */
     public Pedido criarPedido(PedidoRequestDTO dto) {
         
         // 1. Busca as entidades básicas OU lança exceção se não encontradas
@@ -57,13 +83,14 @@ public class PedidoService extends GenericService<Pedido, Long> {
                 .orElseThrow(() -> new RuntimeException("Unidade não encontrada"));
 
         // 2. Instancia o Pedido e define os dados básicos
-        Pedido pedido = new Pedido();
+        Pedido pedido = new Pedido();// Cria um novo pedido - relação "um para muitos" com ItemPedido
         pedido.setCliente(cliente);
         pedido.setUnidade(unidade);
         pedido.setCanalPedido(dto.canalPedido());
 
-        // 3. Processa os itens do pedido
-        for (ItemPedidoRequestDTO itemDto : dto.itens()) {
+        // 3. Processa os itens do pedido - itens estão representados em 'ItemPedidoRequestDTO')
+        for (ItemPedidoRequestDTO itemDto : dto.itens()) { // o json terá que ter um campo chamado "itens" que é uma lista de objetos ItemPedidoRequestDTO.
+            // Itera  o item do Pedido buscando cada produto ou lança exceção se não encontrado
             Produto produto = produtoRepository.findById(itemDto.produtoId())
                     .orElseThrow(() -> new RuntimeException("Produto não encontrado: " + itemDto.produtoId()));
 
@@ -96,14 +123,32 @@ public class PedidoService extends GenericService<Pedido, Long> {
             pedido.setStatus(StatusPedidoEnum.CANCELADO);
             pagamento.setStatus(StatusPagamentoEnum.RECUSADO);
         }
-        
+                
+
+        // 6º: Salva o PEDIDO primeiro (o Hibernate gera o ID dele no banco e nos itens por causa do Cascade)
+        Pedido pedidoSalvo = repository.save(pedido);
+
+        // 7º: Agora que o pedido já tem ID no banco, salva o PAGAMENTO
         pagamentoRepository.save(pagamento);
 
-        // 6. Salva o pedido (o cascade no Pedido salva os Itens automaticamente)
-        return repository.save(pedido);
+        // 8. Retorna o pedido salvo
+        return pedidoSalvo;
     }
 
     
+    public Pedido atualizarStatus(Long id, StatusPedidoEnum novoStatus) {
+        // 1. Busca o pedido (lança exceção se não achar)
+        Pedido pedido = findById(id).orElseThrow(() -> new RuntimeException("Pedido não encontrado"));
+
+        // 2. Regra de negócio. Não permitir alterar pedido cancelado
+        if (pedido.getStatus() == StatusPedidoEnum.CANCELADO) {
+            throw new RuntimeException("Não é possível alterar o status de um pedido cancelado.");
+        }
+
+        // 3. Altera o status e salva
+        pedido.setStatus(novoStatus);
+        return repository.save(pedido);
+    }
     
     public List<Pedido> findAll(CanalPedidoEnum canalPedido) {
         if (canalPedido == null) {
