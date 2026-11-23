@@ -2,6 +2,8 @@ package com.uninter.ads.back_end.api.dto;
 
 import java.math.BigDecimal;
 
+import com.uninter.ads.back_end.domain.entity.Produto;
+
 /**
  * ProdutoResponseDTO
  
@@ -18,5 +20,13 @@ public record ProdutoResponseDTO(
         BigDecimal preco,
         Boolean disponivel
 ) {
-    // .. 
+     // Converte a Entidade para o DTO
+    public static ProdutoResponseDTO fromEntity(Produto produto) {
+        return new ProdutoResponseDTO(
+                produto.getId(),
+                produto.getNome(),
+                produto.getPreco(),
+                produto.getDisponivel()
+        );
+    }
 }

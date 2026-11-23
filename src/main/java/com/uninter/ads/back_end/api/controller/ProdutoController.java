@@ -47,9 +47,11 @@ public class ProdutoController {
         Produto itemCriado = service.create(entidade);
 
         // Converte a Entidade salva para o DTO de resposta
-        ProdutoResponseDTO dtoResponse = new ProdutoResponseDTO(
+        /* ProdutoResponseDTO dtoResponse = new ProdutoResponseDTO(
                 itemCriado.getId(), itemCriado.getNome(), itemCriado.getPreco(), itemCriado.getDisponivel()
-        );
+        ); */
+        // ou com a abordagem "clean code" pode ser feito assim, usando o construtor do DTO:
+        ProdutoResponseDTO dtoResponse = ProdutoResponseDTO.fromEntity(itemCriado);
 
         // Boa prática REST: retornar 201 Created com a URI do recurso criado
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
@@ -72,17 +74,14 @@ public class ProdutoController {
 		Produto updated = service.update(id, entidade);
 
         // Converte para DTO de resposta
-        ProdutoResponseDTO response = new ProdutoResponseDTO(
+        /*ProdutoResponseDTO response = new ProdutoResponseDTO(
                 updated.getId(), updated.getNome(), updated.getPreco(), updated.getDisponivel()
-        );
+        );*/
+        // ou com a abordagem "clean code" pode ser feito assim, usando o construtor do DTO:
+        ProdutoResponseDTO response = ProdutoResponseDTO.fromEntity(updated);
 
         return ResponseEntity.ok(response);
-    }
-	
-	/*@GetMapping // sem DTO
-	public List<Produto> findAll() {
-		return service.findAll(); //return repository.findAll();
-	}*/
+    }	
 
     /**
      * findAll
@@ -93,17 +92,12 @@ public class ProdutoController {
     public List<ProdutoResponseDTO> findAll() {
       List<Produto> produtos = service.findAll();
     
-      return produtos.stream() // Converte a lista de Entidades para lista de DTOs
-          .map(p -> new ProdutoResponseDTO(p.getId(), p.getNome(), p.getPreco(), p.getDisponivel()))
+      return produtos.stream() // Converte a lista de Entidades para lista de DTOs          
+          //.map(p -> new ProdutoResponseDTO(p.getId(), p.getNome(), p.getPreco(), p.getDisponivel()))          
+          // ou com a abordagem "clean code" pode ser feito assim, usando o construtor do DTO:
+          .map(ProdutoResponseDTO::fromEntity)
           .toList();
-    }
-
-	
-	/*@GetMapping(path = { "/{id}" }) // sem DTO
-	public ResponseEntity<?> findById(@PathVariable Long id) {
-		return service.findById(id).map(record -> ResponseEntity.ok().body(record))
-				.orElse(ResponseEntity.notFound().build());// build -> sem corpo
-	}*/
+    }	
 
     /**
      * findById
@@ -114,23 +108,40 @@ public class ProdutoController {
     @GetMapping("/{id}") // com DTO
     public ResponseEntity<ProdutoResponseDTO> findById(@PathVariable Long id) {
         return service.findById(id)
-          .map(p -> ResponseEntity.ok(new ProdutoResponseDTO(p.getId(), p.getNome(), p.getPreco(), p.getDisponivel())))
+          //.map(p -> ResponseEntity.ok(new ProdutoResponseDTO(p.getId(), p.getNome(), p.getPreco(), p.getDisponivel())))
+          // ou com a abordagem "clean code" pode ser feito assim, usando o construtor do DTO:
+          .map(p -> ResponseEntity.ok(ProdutoResponseDTO.fromEntity(p)))
           .orElse(ResponseEntity.notFound().build());
     }
 	
-	@DeleteMapping(path = { "/{id}" })
+
+
+    @DeleteMapping("/{id}") // padrão rest
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build(); // Retorna 204 No Content
+    }
+
+
+	/*@DeleteMapping(path = { "/{id}" }) // retornava 200 OK com mensagem de sucesso, mas o padrão REST é retornar 204 No Content
 	public ResponseEntity<?> delete(@PathVariable Long id) {
 		service.delete(id);	// Se der erro, lança exception
 		//return ResponseEntity.ok().build(); // build -> sem corpo
 		return ResponseEntity.ok(Map.of("message", "Produto deletado com sucesso"));
-	}
+	}*/
     
-    /*@DeleteMapping("/{id}") // padrão rest
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        service.delete(id);
-        return ResponseEntity.noContent().build(); // Retorna 204 No Content
-    }*/
 	
+
+    /*@GetMapping(path = { "/{id}" }) // findById sem DTO
+	public ResponseEntity<?> findById(@PathVariable Long id) {
+		return service.findById(id).map(record -> ResponseEntity.ok().body(record))
+				.orElse(ResponseEntity.notFound().build());// build -> sem corpo
+	}*/
+
+    /*@GetMapping // findAll sem DTO
+	public List<Produto> findAll() {
+		return service.findAll(); //ou return repository.findAll();
+	}*/
 	
 	
 }
