@@ -40,6 +40,7 @@ public class PedidoService extends GenericService<Pedido, Long> {
     @Autowired private PagamentoRepository pagamentoRepository;
     @Autowired private MockPagamentoService mockPagamentoService;
     @Autowired private PedidoRepository pedidoRepository;
+    @Autowired private LogAuditoriaService logAuditoriaService;
 
     @Autowired
     public PedidoService(JpaRepository<Pedido, Long> repository) {
@@ -131,7 +132,10 @@ public class PedidoService extends GenericService<Pedido, Long> {
         // 7º: Agora que o pedido já tem ID no banco, salva o PAGAMENTO
         pagamentoRepository.save(pagamento);
 
-        // 8. Retorna o pedido salvo
+        //8º: Registra a ação de auditoria
+        logAuditoriaService.registrar("CRIACAO_PEDIDO", "Pedido " + pedidoSalvo.getId() + " criado no canal " + pedidoSalvo.getCanalPedido() + " no valor de " + pedidoSalvo.getValorTotal());
+
+        
         return pedidoSalvo;
     }
 
@@ -147,6 +151,10 @@ public class PedidoService extends GenericService<Pedido, Long> {
 
         // 3. Altera o status e salva
         pedido.setStatus(novoStatus);
+
+        // 4. Registra a ação de auditoria
+        logAuditoriaService.registrar("MUDANCA_STATUS", "Pedido " + id + " alterado para o status " + novoStatus);
+
         return repository.save(pedido);
     }
     
