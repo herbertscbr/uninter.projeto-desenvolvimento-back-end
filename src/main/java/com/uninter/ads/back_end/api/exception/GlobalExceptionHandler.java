@@ -42,6 +42,7 @@ public class GlobalExceptionHandler {
     }
 
     // 2. ERROS DE CONVERSÃO DE JSON/ENUM - Ex: digitar "TOTEM_ERRADO" no canalPedido
+    // //TODO: verificar. Está caindo aqui em outros casos.
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErroPadrao> handleEnumValidation(HttpMessageNotReadableException ex) {
         ErroPadrao erro = new ErroPadrao(

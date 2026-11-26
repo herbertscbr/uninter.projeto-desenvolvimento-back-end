@@ -6,6 +6,41 @@
 	},
 	"item": [
 		{
+			"name": "ESTOQUE - movimentar",
+			"item": [
+				{
+					"name": "post - movimentar",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"produtoId\": 1,\n  \"unidadeId\": 1,\n  \"quantidade\": 100,\n  \"tipo\": \"ENTRADA\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/estoques/movimentar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"estoques",
+								"movimentar"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
 			"name": "PRODUTOS",
 			"item": [
 				{
@@ -405,7 +440,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"clienteId\": 2,\n  \"unidadeId\": 2,\n  \"canalPedido\": \"TOTEM\",\n  \"itens\": [\n    { \"produtoId\": 2, \"quantidade\": 1 },\n    { \"produtoId\": 3, \"quantidade\": 1 }\n  ]\n}",
+							"raw": "{\n  \"clienteId\": 4,\n  \"unidadeId\": 2,\n  \"canalPedido\": \"TOTEM\",\n  \"itens\": [\n    { \"produtoId\": 2, \"quantidade\": 1 },\n    { \"produtoId\": 3, \"quantidade\": 1 }\n  ]\n}",
 							"options": {
 								"raw": {
 									"language": "json"

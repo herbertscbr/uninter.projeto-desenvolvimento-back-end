@@ -12,7 +12,7 @@ public class MockPagamentoService {
         // Esta regra é somente para testarmos algum tipo erro. Aqui poderiam ser criadas outras regras.
         
         // Se for um valor acima do esperado, recusa.
-        if (valorTotal.compareTo(new BigDecimal("1800.00")) > 0) {
+        if (valorTotal.compareTo(new BigDecimal("1000.00")) > 0) {
             System.out.println("Mock de Pagamento: RECUSADO! Valor é muito alto! (" + valorTotal + ")");
             return false;
         }

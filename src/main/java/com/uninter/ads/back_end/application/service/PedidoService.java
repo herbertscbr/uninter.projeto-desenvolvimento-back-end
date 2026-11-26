@@ -4,6 +4,7 @@ package com.uninter.ads.back_end.application.service;
 import com.uninter.ads.back_end.api.dto.ItemPedidoRequestDTO;
 import com.uninter.ads.back_end.api.dto.PedidoRequestDTO;
 import com.uninter.ads.back_end.domain.entity.Pedido;
+import com.uninter.ads.back_end.domain.entity.Estoque;
 import com.uninter.ads.back_end.domain.entity.ItemPedido;
 //  entidades
 import com.uninter.ads.back_end.domain.entity.Usuario;
@@ -41,6 +42,9 @@ public class PedidoService extends GenericService<Pedido, Long> {
     @Autowired private MockPagamentoService mockPagamentoService;
     @Autowired private PedidoRepository pedidoRepository;
     @Autowired private LogAuditoriaService logAuditoriaService;
+    
+    @Autowired
+    private EstoqueRepository estoqueRepository; 
 
     @Autowired
     public PedidoService(JpaRepository<Pedido, Long> repository) {
@@ -100,6 +104,28 @@ public class PedidoService extends GenericService<Pedido, Long> {
                 throw new RuntimeException("Produto indisponível: " + produto.getNome());
             }
 
+
+             // --- INÍCIO DA NOVA LÓGICA DE ESTOQUE ---
+            Estoque estoque = estoqueRepository.findByProdutoIdAndUnidadeId(produto.getId(), unidade.getId())
+                    .orElseThrow(() -> new RuntimeException(
+                                         String.format("O produto '%s' (id '%s') não possui estoque cadastrado na unidade '%s'. Para cadastrar, use o recurso '/api/estoques/movimentar' ",
+                                         produto.getNome(), produto.getId(), unidade.getNome() )
+                                ));
+
+            if (estoque.getQuantidade() < itemDto.quantidade()) {
+                throw new RuntimeException(
+                     String.format("Estoque insuficiente para o produto: '%s' (id: %d). Disponível em estoque: %s",
+                                     produto.getNome(), produto.getId(), estoque.getQuantidade())
+                );
+                
+            }
+
+            // Dá baixa no estoque e salva (o @Transactional garante que se der erro depois, isso é desfeito)
+            estoque.setQuantidade(estoque.getQuantidade() - itemDto.quantidade());
+            estoqueRepository.save(estoque);
+            // --- FIM DA NOVA LÓGICA DE ESTOQUE ---
+
+
             ItemPedido item = new ItemPedido();
             item.setProduto(produto);
             item.setQuantidade(itemDto.quantidade());  // quantidade vem do pedido do cliente
@@ -109,30 +135,40 @@ public class PedidoService extends GenericService<Pedido, Long> {
             pedido.adicionarItem(item);
         }
 
-        // 4. Integração com o Mock de Pagamento
+        // 4. Integração com o Mock de Pagamento - 
+        //   foi colocado um valor de R$ 1000 mil no mock para facilitar os testes. 
+        //   pra cair em um problema de pagamento, precisa ter em estoque, porém, nmão pode ser mais do que 1000 reais
         boolean pagamentoAprovado = mockPagamentoService.processarPagamento(pedido.getValorTotal());
 
-        // 5. Registra o Pagamento e atualiza o status do Pedido
+
+        // 5. Se o pagamento for recusado, lança exceção (o @Transactional desfaz o estoque)
+        if (!pagamentoAprovado) {
+            throw new RuntimeException("Pagamento recusado pelo gateway. O pedido não foi finalizado e o estoque foi revertido.");
+        }
+
+        // 6. Se chegou aqui, o pagamento foi APROVADO. Foi retirado o IF do pagamentoAprovado
+        // Salva o Pagamento e atualiza o status do Pedido
         Pagamento pagamento = new Pagamento();
         pagamento.setPedido(pedido);
         
-        if (pagamentoAprovado) {
-            pedido.setStatus(StatusPedidoEnum.PAGO);
-            pagamento.setStatus(StatusPagamentoEnum.APROVADO);
-            pagamento.setTransacaoId("TX-" + System.currentTimeMillis()); // Simula ID de transação
-        } else {
+        //if (pagamentoAprovado) {
+         pedido.setStatus(StatusPedidoEnum.PAGO);
+         pagamento.setStatus(StatusPagamentoEnum.APROVADO);
+         pagamento.setTransacaoId("TX-" + System.currentTimeMillis()); // Simula ID de transação
+        /*} else {
             pedido.setStatus(StatusPedidoEnum.CANCELADO);
             pagamento.setStatus(StatusPagamentoEnum.RECUSADO);
-        }
+            // SE O PAGAMENTO FOR RECUSADO???? PRECISARIA DEVOLVER O ESTOQUE! (Foi resolvido com o passo 5, lançando exceção, o que ocasiona o Rollback.)
+        }*/
                 
 
-        // 6º: Salva o PEDIDO primeiro (o Hibernate gera o ID dele no banco e nos itens por causa do Cascade)
+        // 7: Salva o PEDIDO primeiro (o Hibernate gera o ID dele no banco e nos itens por causa do Cascade)
         Pedido pedidoSalvo = repository.save(pedido);
 
-        // 7º: Agora que o pedido já tem ID no banco, salva o PAGAMENTO
+        // 8: Agora que o pedido já tem ID no banco, salva o PAGAMENTO
         pagamentoRepository.save(pagamento);
 
-        //8º: Registra a ação de auditoria
+        // 9: Registra a ação de auditoria
         logAuditoriaService.registrar("CRIACAO_PEDIDO", "Pedido " + pedidoSalvo.getId() + " criado no canal " + pedidoSalvo.getCanalPedido() + " no valor de " + pedidoSalvo.getValorTotal());
 
         
