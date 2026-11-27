@@ -1,7 +1,7 @@
 package com.uninter.ads.back_end.api.controller;
 
 import com.uninter.ads.back_end.api.dto.LoginRequestDTO;
-import com.uninter.ads.back_end.application.service.AuthService;
+import com.uninter.ads.back_end.application.service.TokenService;
 import com.uninter.ads.back_end.domain.entity.Usuario;
 import com.uninter.ads.back_end.infrastructure.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,10 +13,10 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/auth")
-public class AuthController {
+public class AutenticacaoController {
 
     @Autowired
-    private AuthService authService;
+    private TokenService tokenService;
 
     @Autowired
     private UsuarioRepository usuarioRepository;
@@ -31,7 +31,7 @@ public class AuthController {
      */
     @PostMapping("/registrar")
     public ResponseEntity<?> registrar(@RequestBody Usuario usuario) {
-        Usuario novoUsuario = authService.registrar(usuario);
+        Usuario novoUsuario = tokenService.registrar(usuario);
         return ResponseEntity.ok(Map.of("mensagem", "Usuário criado", "id", novoUsuario.getId()));
     }
 
@@ -48,7 +48,7 @@ public class AuthController {
 
         // Verifica se a senha digitada bate com a senha criptografada no banco
         if (passwordEncoder.matches(loginRequestDTO.senha(), usuario.getSenha())) {
-            String token = authService.gerarToken(usuario);
+            String token = tokenService.gerarToken(usuario);
             return ResponseEntity.ok(Map.of(
                     "token", token,
                     "perfil", usuario.getPerfil().name()

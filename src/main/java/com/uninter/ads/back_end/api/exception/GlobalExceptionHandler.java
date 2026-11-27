@@ -63,7 +63,7 @@ public class GlobalExceptionHandler {
         ErroPadrao erro = new ErroPadrao(
                 LocalDateTime.now(),
                 status.value(),
-                ex.getMessage(), // A sua mensagem personalizada ("Cliente não encontrado")
+                ex.getMessage(), // A mensagem personalizada ("Cliente não encontrado")
                 List.of() // Sem detalhes técnicos
         );
         return ResponseEntity.status(status).body(erro);
@@ -76,7 +76,7 @@ public class GlobalExceptionHandler {
                 LocalDateTime.now(),
                 HttpStatus.CONFLICT.value(),
                 "Já existe um registro com este valor no banco de dados.",
-                List.of() // Esconde a mensagem feia do banco
+                List.of() // Esconde a mensagem do banco
         );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(erro);
     }
@@ -90,7 +90,7 @@ public class GlobalExceptionHandler {
                 "Ocorreu um erro interno inesperado no servidor. Tente novamente mais tarde.",
                 List.of()
         );
-        // Aqui você pode usar um log (ex: ex.printStackTrace()) para ver o erro no console
+        // Aqui pode-se usar um log (ex: ex.printStackTrace()) para ver o erro no console
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(erro);
     }
 
