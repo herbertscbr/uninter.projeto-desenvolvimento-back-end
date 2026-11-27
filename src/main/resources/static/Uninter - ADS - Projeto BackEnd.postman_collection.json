@@ -15,7 +15,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"produtoId\": 1,\n  \"unidadeId\": 1,\n  \"quantidade\": 100,\n  \"tipo\": \"ENTRADA\"\n}",
+							"raw": "{\n  \"produtoId\": 2,\n  \"unidadeId\": 2,\n  \"quantidade\": 1,\n  \"tipo\": \"ENTRADA\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -33,6 +33,29 @@
 								"api",
 								"estoques",
 								"movimentar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get - consultar Cardáprio (produto) por unidade",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/estoques/unidades/2/cardapio",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"estoques",
+								"unidades",
+								"2",
+								"cardapio"
 							]
 						}
 					},
@@ -427,6 +450,59 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "get - Resgate de pontos - consultar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios/4/pontos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios",
+								"4",
+								"pontos"
+							]
+						},
+						"description": "🔹 GET - Buscar por ID\n\n=> GET http://localhost:8080/api/produtos/1\n\n- Resposta (200 OK):\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n- Resposta (404 Not Found)"
+					},
+					"response": []
+				},
+				{
+					"name": "put - Resgate de Pontos - altera",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios/4/pontos/resgatar?quantidade=5",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios",
+								"4",
+								"pontos",
+								"resgatar"
+							],
+							"query": [
+								{
+									"key": "quantidade",
+									"value": "5"
+								}
+							]
+						},
+						"description": "🔹 POST - Criar Produto\nhttp\n\n=> POST http://localhost:8080/api/produtos\nContent-Type: application/json\n{\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (200 OK):\njson\n\n{\n    \"id\": 1,\n    \"nome\": \"Admirável Mundo Novo\",\n    \"preco\": 50.00,\n    \"estoque\": true\n}\n\n\n=> Resposta (400 Bad Request):\n{\n    \"timestamp\": \"2026-08-16T22:30:00\",\n    \"status\": 400,\n    \"error\": \"Erro de validação\",\n    \"errors\": {\n        \"nome\": \"Nome do Produto é obrigatório\"\n    }\n}"
+					},
+					"response": []
 				}
 			]
 		},
@@ -440,7 +516,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"clienteId\": 4,\n  \"unidadeId\": 2,\n  \"canalPedido\": \"TOTEM\",\n  \"itens\": [\n    { \"produtoId\": 2, \"quantidade\": 1 },\n    { \"produtoId\": 3, \"quantidade\": 1 }\n  ]\n}",
+							"raw": "{\n  \"clienteId\": 4,\n  \"unidadeId\": 2,\n  \"canalPedido\": \"PICKUP\",\n  \"itens\": [\n    { \"produtoId\": 2, \"quantidade\": 1 }\n  ]\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -496,7 +572,7 @@
 					"response": []
 				},
 				{
-					"name": "get - busca todos",
+					"name": "get - busca todos / param CanalPedido",
 					"request": {
 						"method": "GET",
 						"header": [],
