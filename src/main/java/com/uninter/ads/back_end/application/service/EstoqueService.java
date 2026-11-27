@@ -7,6 +7,9 @@ import com.uninter.ads.back_end.domain.enums.MovimentacaoEstoqueEnum;
 import com.uninter.ads.back_end.infrastructure.repository.EstoqueRepository;
 import com.uninter.ads.back_end.infrastructure.repository.ProdutoRepository;
 import com.uninter.ads.back_end.infrastructure.repository.UnidadeRepository;
+
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +26,15 @@ public class EstoqueService { // Não estende GenericService. Proposital
     @Autowired private ProdutoRepository produtoRepository;
     @Autowired private UnidadeRepository unidadeRepository;
 
+    /**
+     * movimentarEstoque
+     * 
+     * @param produtoId
+     * @param unidadeId
+     * @param quantidade
+     * @param tipo
+     * @return Estoque
+     */
     public Estoque movimentarEstoque(Long produtoId, Long unidadeId, Integer quantidade, MovimentacaoEstoqueEnum tipo/*String tipo*/) {
         Produto produto = produtoRepository.findById(produtoId)
                 .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
@@ -54,5 +66,16 @@ public class EstoqueService { // Não estende GenericService. Proposital
         }
 
         return estoqueRepository.save(estoque);
+    }
+
+    
+
+    /**
+     * buscarCardapio
+     * @param unidadeId
+     * @return List<Estoque>
+     */
+    public List<Estoque> buscarCardapioPorUnidade(Long unidadeId) {
+        return estoqueRepository.findCardapioPorUnidade(unidadeId);
     }
 }
