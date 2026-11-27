@@ -15,9 +15,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.uninter.ads.back_end.api.dto.CardapioResponseDTO;
 import com.uninter.ads.back_end.api.dto.UnidadeRequestDTO;
 import com.uninter.ads.back_end.api.dto.UnidadeResponseDTO;
+import com.uninter.ads.back_end.application.service.EstoqueService;
 import com.uninter.ads.back_end.application.service.UnidadeService;
+import com.uninter.ads.back_end.domain.entity.Estoque;
 import com.uninter.ads.back_end.domain.entity.Unidade;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -31,6 +34,10 @@ public class UnidadeController {
 	
 	@Autowired
 	private UnidadeService service;
+
+    @Autowired
+    private EstoqueService estoqueService;
+
 	
 
 	@PostMapping
@@ -89,6 +96,34 @@ public class UnidadeController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build(); //seguindo padrão rest Retorna "204 No Content".
+    }
+
+
+    /**
+    * se a lista estiver vazia, a API deve retornar uma lista vazia ([]) com status 200 OK. Isso é o padrão REST
+    * @param unidadeId
+    * @return
+    */
+    @GetMapping("/{unidadeId}/cardapio")
+    public List<CardapioResponseDTO> buscarCardapio(@PathVariable Long unidadeId) {
+        List<Estoque> estoques = estoqueService.buscarCardapioPorUnidade(unidadeId);
+        
+        // Converte a lista de Estoque para a lista de DTO do Cardápio
+        return estoques.stream()
+                /* .map(e -> new CardapioResponseDTO(
+                        e.getUnidade().getId(),
+                        e.getUnidade().getNome(),
+                        e.getProduto().getId(),
+                        e.getProduto().getNome(),
+                        e.getProduto().getPreco(),
+                        e.getQuantidade()
+                ))*/
+                // abordagem clean code:
+                 .map(CardapioResponseDTO::fromEntity)
+                //.map(e -> ResponseEntity.ok(CardapioResponseDTO.fromDto(e)))
+                .toList();
+            
+        //return lista;//ResponseEntity.ok(response);
     }
 
     /*@DeleteMapping(path = { "/{id}" })
