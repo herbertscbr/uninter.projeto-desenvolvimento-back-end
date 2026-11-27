@@ -37,7 +37,7 @@ public class Usuario extends AbstractEntity<Long> {
     @Column(nullable = false)
     private PerfilUsuarioEnum perfil;
 
-    // --- LGPD ---
+    // LGPD
     @NotNull(message = "O consentimento é obrigatório")
     @Column(nullable = false)
     private Boolean consentimentoLgpd = false;
@@ -48,6 +48,10 @@ public class Usuario extends AbstractEntity<Long> {
     @Column(nullable = false)
     private LocalDateTime dataConsentimento;
 
+    // Fidelização de clientes
+    @Column(nullable = false)
+    private Integer pontos = 0;
+
     
 
     // Getters e Setters
@@ -57,6 +61,7 @@ public class Usuario extends AbstractEntity<Long> {
     public PerfilUsuarioEnum getPerfil() { return perfil; }
     public Boolean getConsentimentoLgpd() { return consentimentoLgpd; }
     public LocalDateTime getDataConsentimento() { return dataConsentimento; }
+    public Integer getPontos() { return pontos; }
     
     public void setNome(String nome) { this.nome = nome; }
     public void setEmail(String email) { this.email = email; }
@@ -64,5 +69,5 @@ public class Usuario extends AbstractEntity<Long> {
     public void setPerfil(PerfilUsuarioEnum perfil) { this.perfil = perfil; }
     public void setConsentimentoLgpd(Boolean consentimentoLgpd) { this.consentimentoLgpd = consentimentoLgpd; }
     public void setDataConsentimento(LocalDateTime dataConsentimento) { this.dataConsentimento = dataConsentimento; }
-    
+    public void setPontos(Integer pontos) { this.pontos = pontos; }
 }

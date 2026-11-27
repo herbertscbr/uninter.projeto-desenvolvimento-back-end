@@ -12,6 +12,7 @@ import com.uninter.ads.back_end.domain.entity.Unidade;
 import com.uninter.ads.back_end.domain.entity.Pagamento;
 import com.uninter.ads.back_end.domain.entity.Produto;
 import com.uninter.ads.back_end.domain.enums.CanalPedidoEnum;
+import com.uninter.ads.back_end.domain.enums.LogAuditoriaEnum;
 // enums
 import com.uninter.ads.back_end.domain.enums.StatusPagamentoEnum;
 import com.uninter.ads.back_end.domain.enums.StatusPedidoEnum;
@@ -19,6 +20,7 @@ import com.uninter.ads.back_end.domain.enums.StatusPedidoEnum;
 import com.uninter.ads.back_end.infrastructure.integration.MockPagamentoService;
 import com.uninter.ads.back_end.infrastructure.repository.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -168,8 +170,18 @@ public class PedidoService extends GenericService<Pedido, Long> {
         // 8: Agora que o pedido já tem ID no banco, salva o PAGAMENTO
         pagamentoRepository.save(pagamento);
 
+
+        // 9. Lógica de Fidelização - respeitando consentimento do usuário
+        //  1 ponto a cada 10 reais gastos. //TODO: esta regra poderia ficar centralizada, o valor do banco de dados, etc 
+        int pontosGanhos = pedidoSalvo.getValorTotal().divide(new BigDecimal("10.00"), java.math.RoundingMode.DOWN).intValue();
+        if (pontosGanhos > 0 && Boolean.TRUE.equals(cliente.getConsentimentoLgpd())) {
+            cliente.setPontos(cliente.getPontos() + pontosGanhos); // soma aos pontos já existentes.
+            usuarioRepository.save(cliente); // Atualiza o cliente com os novos pontos            
+            logAuditoriaService.registrar(LogAuditoriaEnum.FIDELIZACAO, "Cliente " + cliente.getEmail() + " ganhou " + pontosGanhos + " pontos.");
+        }
+
         // 9: Registra a ação de auditoria
-        logAuditoriaService.registrar("CRIACAO_PEDIDO", "Pedido " + pedidoSalvo.getId() + " criado no canal " + pedidoSalvo.getCanalPedido() + " no valor de " + pedidoSalvo.getValorTotal());
+        logAuditoriaService.registrar(LogAuditoriaEnum.CRIACAO_PEDIDO, "Pedido " + pedidoSalvo.getId() + " criado no canal " + pedidoSalvo.getCanalPedido() + " no valor de " + pedidoSalvo.getValorTotal());
 
         
         return pedidoSalvo;
@@ -189,7 +201,7 @@ public class PedidoService extends GenericService<Pedido, Long> {
         pedido.setStatus(novoStatus);
 
         // 4. Registra a ação de auditoria
-        logAuditoriaService.registrar("MUDANCA_STATUS", "Pedido " + id + " alterado para o status " + novoStatus);
+        logAuditoriaService.registrar(LogAuditoriaEnum.MUDANCA_STATUS, "Pedido " + id + " alterado para o status " + novoStatus);
 
         return repository.save(pedido);
     }

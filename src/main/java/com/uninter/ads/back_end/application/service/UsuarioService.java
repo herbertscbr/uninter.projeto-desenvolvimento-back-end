@@ -8,6 +8,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.uninter.ads.back_end.domain.entity.Usuario;
+import com.uninter.ads.back_end.domain.enums.LogAuditoriaEnum;
  
 
 /**
@@ -20,6 +21,9 @@ public class UsuarioService extends GenericService<Usuario, Long> {
 	
 	@Autowired
     private PasswordEncoder passwordEncoder;
+
+	@Autowired 
+	private LogAuditoriaService logAuditoriaService;
 
 
 	/**
@@ -67,6 +71,26 @@ public class UsuarioService extends GenericService<Usuario, Long> {
 		itemFind.setEmail(itemAtualizado.getEmail());
 		itemFind.setPerfil(itemAtualizado.getPerfil());
     	return repository.save(itemFind); // ou create(itemFind)
+	}
+
+
+	
+	public Usuario resgatarPontos(Long id, Integer quantidade) {
+		Usuario usuario = findById(id).orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+		
+		if (usuario.getPontos() < quantidade) {
+			throw new RuntimeException("Saldo insuficiente");
+		}
+		
+		usuario.setPontos(usuario.getPontos() - quantidade);
+		
+		// 1. Salva primeiro
+    	Usuario usuarioSalvo = repository.save(usuario); 
+    
+   	 	// 2. Registra a auditoria depois (com o e-mail do objeto salvo)
+    	logAuditoriaService.registrar(LogAuditoriaEnum.RESGATE_PONTOS, "Cliente " + usuarioSalvo.getEmail() + " resgatou " + quantidade + " pontos.");
+		
+    	return usuarioSalvo;
 	}
 
 }
