@@ -8,12 +8,12 @@ import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 
 @OpenAPIDefinition(
     info = @Info(
-        title = ":: Projeto: Desenvolvimento Back-end (953329)::",
+        title = ":: Projeto: Desenvolvimento Back-end ::",
         version = "1.0.0",
-        description = "API Spring desenvolvida com fins didáticos para a disciplina de 'Projeto: Desenvolvimento Back-end' / Uninter",
+        description = "API Spring desenvolvida com fins didáticos para a disciplina de 'Projeto: Desenvolvimento Back-end' (953329) / Uninter",
         contact = @Contact(
             name = "Herbert Souza",
-            url = "http://localhost:8080/api/swagger-ui/index.html"
+            url = "http://localhost:8080/api/swagger-ui.html"
         )
     )
 )
