@@ -1,0 +1,32 @@
+'Criado código plantUML com a utilização de inteligência artificial, atráves do  chat https://chat.maritaca.ai:
+
+'Prompt solicitado ao maritaca: 
+'[palavras chave: plantUML - diagrama de sequência]. Crie um Diagrama de Sequência usando a sintaxe do plantUML com o seguinte fluxo:
+'1: O cliente, em algum dispositivo ( APP, TOTEM, BALCAO, PICKUP, WEB): faz um pedido
+'2: Este pedido é recebido por um controller, que cria o pedido se comunicando com a service.
+'3- Esta service, por sua vez, além de salvar (comunicando com banco , embora acho que esta parte do banco não precise aparecer ), faz uma requisição para o mock de pagamento
+'4: tudo vai retornando nesse fluxo até chegar ao cliente novamente o status 201
+
+
+@startuml
+title Fluxo de Criação de Pedido\n(Cliente -> Controller -> Service -> Mock de Pagamento)
+
+actor "Cliente\n(APP)" as cliente
+participant "Controller" as controller
+participant "Service" as service
+participant "Mock de Pagamento" as mock
+
+autonumber
+
+cliente -> controller : Criar pedido\n(dados do pedido, canal de origem)
+controller -> service : POST /pedidos\ncriarPedido(dados)
+service -> mock : POST /pagamentos
+mock --> service : resposta do pagamento\n(status, autorização)
+service --> controller : pedido criado\n(id, status)
+controller --> cliente : HTTP 201 Created\n(status do pedido)
+
+note over service #F5F5F5
+  O banco de dados não é exibido nesta visão
+  (a persistência fica interna à Service).
+end note
+@enduml
