@@ -1,0 +1,12 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+
+' as pastas onde estão as classes
+!include src/main/java/com/uninter/ads/back_end/domain/entity/*.java
+!include src/main/java/com/uninter/ads/back_end/domain/enums/*.java
+
+' Se quiser mostrar os relacionamentos, a ferramenta já entende as anotações
+' @OneToMany, @ManyToOne, etc.
+
+@enduml
