@@ -12,12 +12,12 @@ public class Estoque extends AbstractEntity<Long> {
     }
 
     @ManyToOne
-    @JoinColumn(name = "produto_id", nullable = false)
+    @JoinColumn(name = "produto_id", nullable = false, foreignKey = @ForeignKey(name = "fk_estoque_produto"))
     @NotNull(message = "O produto é obrigatório")
     private Produto produto;
 
     @ManyToOne
-    @JoinColumn(name = "unidade_id", nullable = false)
+    @JoinColumn(name = "unidade_id", nullable = false, foreignKey = @ForeignKey(name = "fk_estoque_unidade"))
     @NotNull(message = "A unidade é obrigatória")
     private Unidade unidade;
 

@@ -18,7 +18,7 @@ public class Pagamento extends AbstractEntity<Long> {
 
     // Um pedido tem apenas um pagamento associado
     @OneToOne
-    @JoinColumn(name = "pedido_id", nullable = false, unique = true)
+    @JoinColumn(name = "pedido_id", nullable = false, unique = true, foreignKey = @ForeignKey(name = "fk_pagamento_pedido"))
     @NotNull(message = "O pedido é obrigatório para o pagamento")
     @JsonIgnore // Evita loop infinito no JSON (Pagamento -> Pedido -> Pagamento)
     private Pedido pedido;

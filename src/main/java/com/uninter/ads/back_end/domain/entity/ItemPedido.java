@@ -8,6 +8,10 @@ import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
 
+/**
+ * ItemPedido
+ * 
+ */
 @Entity
 public class ItemPedido extends AbstractEntity<Long> {
 
@@ -15,13 +19,13 @@ public class ItemPedido extends AbstractEntity<Long> {
     public ItemPedido() {}
 
     @ManyToOne
-    @JoinColumn(name = "pedido_id", nullable = false)
+    @JoinColumn(name = "pedido_id", nullable = false, foreignKey = @ForeignKey(name = "fk_itempedido_pedido"))
     @NotNull(message = "O pedido é obrigatório")
     @JsonIgnore // Evita loop infinito na hora de gerar o JSON do Pedido
     private Pedido pedido;
 
     @ManyToOne
-    @JoinColumn(name = "produto_id", nullable = false)
+    @JoinColumn(name = "produto_id", nullable = false, foreignKey = @ForeignKey(name = "fk_itempedido_produto"))
     @NotNull(message = "O produto é obrigatório")
     private Produto produto;
 

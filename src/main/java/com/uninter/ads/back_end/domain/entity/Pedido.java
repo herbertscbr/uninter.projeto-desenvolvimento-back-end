@@ -26,12 +26,12 @@ public class Pedido extends AbstractEntity<Long> {
     }
 
     @ManyToOne
-    @JoinColumn(name = "cliente_id", nullable = false)
+    @JoinColumn(name = "cliente_id", nullable = false, foreignKey = @ForeignKey(name = "fk_pedido_usuario"))
     @NotNull(message = "O cliente é obrigatório")
     private Usuario cliente;
 
     @ManyToOne
-    @JoinColumn(name = "unidade_id", nullable = false)
+    @JoinColumn(name = "unidade_id", nullable = false, foreignKey = @ForeignKey(name = "fk_pedido_unidade"))
     @NotNull(message = "A unidade é obrigatória")
     private Unidade unidade;
 

@@ -2,6 +2,8 @@ package com.uninter.ads.back_end.domain.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
@@ -11,6 +13,9 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 
 @Entity
+@Table(uniqueConstraints = {
+    @UniqueConstraint(name = "uk_produto_nome", columnNames = "nome")
+})
 public class Produto extends AbstractEntity<Long> {
 
 	/* Construtor padrão necessário para o JPA */

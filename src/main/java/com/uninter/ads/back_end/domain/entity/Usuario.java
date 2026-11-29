@@ -10,9 +10,12 @@ import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
-import org.springframework.format.annotation.DateTimeFormat;
+
 
 @Entity //@Table(name = "usuarios")
+@Table(uniqueConstraints = {
+    @UniqueConstraint(name = "uk_usuario_email", columnNames = "email")
+})
 public class Usuario extends AbstractEntity<Long> {
 
     public Usuario() {
