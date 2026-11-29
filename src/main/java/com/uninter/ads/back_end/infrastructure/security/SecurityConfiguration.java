@@ -55,7 +55,8 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.PUT,    "/produtos/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/produtos/**").hasRole("ADMIN")
                         
-                        .anyRequest().authenticated() // Qualquer outra rota que não foi listada acima exige token válido
+                        // Qualquer outra rota que não foi listada acima exige "ao menos" um token válido, não importando qual a 'ROLE'
+                        .anyRequest().authenticated()
                 )
                 .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
