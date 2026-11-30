@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.uinter.ads</groupId>
-	<artifactId>back-end</artifactId>
+	<artifactId>back-end-raizes-nordeste</artifactId> <!-- se alterar aqui, precisa alterar o dockerfile também -->
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>

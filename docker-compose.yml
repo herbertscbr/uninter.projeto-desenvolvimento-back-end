@@ -1,0 +1,29 @@
+version: '3.3'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: raizes-nordeste-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: uninter_projeto_back-end
+    ports:
+      - "3307:3306" # Mantém a porta 3307 que está configurada no application.properties
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  api:
+    build: .
+    container_name: raizes-nordeste-api
+    ports:
+      - "8080:8080"
+    environment:
+      # Sobrescreve a URL do banco para apontar para o container 'db'
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/uninter_backend?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on:
+      - db
+
+volumes:
+  mysql_data:

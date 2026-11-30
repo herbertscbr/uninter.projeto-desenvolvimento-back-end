@@ -3,6 +3,59 @@ Projeto: Desenvolvimento Back-end / Disciplina de projeto multidiscplinar / tril
 
 
 
+
+
+# Raízes do Nordeste - API Back-end
+
+API REST desenvolvida em Spring Boot para o projeto multidisciplinar da UNINTER. O sistema é um "mock" que simula a operação de uma rede de franquias de culinária do nordeste, contemplando multicanalidade, controle de estoque, fidelização, auditoria e pagamentos via mock.
+
+## 🚀 Tecnologias Utilizadas
+* linugagem Java 17
+* Spring Boot 3 (Web, Data JPA, Security)
+* banco de dados MySQL 8
+* JWT (Autenticação)
+* Swagger/OpenAPI (Documentação)
+* Docker e Docker Compose para rodar a aplicação
+
+## ⚙️ Como Executar o Projeto
+
+### Opção 1: Usando Docker (RECOMENDADO)
+Certifique-se de ter o Docker e o Docker Compose instalados.
+1. Na raiz do projeto, executar: `docker-compose up --build`
+2. O Docker irá compilar o projeto automaticamente e subir a API e o banco.
+3. A API estará disponível em: `http://localhost:8080/api`
+
+### Opção 2: Execução Local (Manual)
+1. Certifique-se de ter o MySQL rodando na porta `3307` e crie o banco `uninter_backend`.
+2. Configure as credenciais no arquivo `src/main/resources/application.properties`.
+3. Rode a aplicação pela sua IDE ou via terminal: `mvn spring-boot:run`
+
+## 🔑 Acesso Inicial (Seed)
+Ao iniciar a aplicação pela primeira vez, um usuário administrador é criado automaticamente para facilitar os testes:
+* **E-mail:** admin@raizes.com
+* **Senha:** admin123
+
+## 📖 Documentação da API (Swagger)
+Com a aplicação rodando, acesse o Swagger para visualizar e testar todos os endpoints:
+* URL: `http://localhost:8080/api/swagger-ui.html`
+
+## 🧪 Testes (Postman)
+A coleção de testes com os cenários positivos e negativos está disponível na raiz do projeto no arquivo `RaizesDoNordeste.postman_collection.json`.
+
+## 📌 Principais Funcionalidades
+* **Autenticação:** Login com JWT e controle de acesso por perfis (ADMIN, CLIENTE, COZINHA).
+* **Multicanalidade:** Registro da origem do pedido (APP, TOTEM, BALCAO, PICKUP, WEB).
+* **Pedidos e Pagamentos:** Fluxo completo com integração a gateway de pagamento simulado (Mock) e rollback de estoque em caso de recusa.
+* **Cardápio por Unidade:** Consulta de produtos disponíveis com base no estoque local.
+* **Fidelização:** Acúmulo e resgate de pontos.
+* **Auditoria:** Registro de ações sensíveis em banco de dados.
+
+## 👨‍💻 Autor
+Herbert Souza
+
+
+
+## Padrões: 
   - <b>Observações sobre os <i>Design Patterns</i> deste projeto</b>: 
     - seguindo o padrão DDD
     - o básico sobre os controllers e servicess: os Controllers lidam com DTO's, já as Services lidam com as Entidades.
