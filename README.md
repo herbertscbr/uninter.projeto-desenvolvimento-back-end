@@ -23,9 +23,12 @@ API REST desenvolvida em Spring Boot para o projeto multidisciplinar do curso de
 
 ### Opção 1: Usando Docker (RECOMENDADO)
 Certifique-se de ter o Docker e o Docker Compose instalados.
-1. Na raiz do projeto, executar: `docker-compose up --build`
-2. O Docker irá compilar o projeto automaticamente e subir a API e o banco.
-3. A API estará disponível em: `http://localhost:8080/api`
+1. Certifique-se de não estar com as portas 8080 e 3306 ocupadas ou se preferir altere as portas no docker compose.
+2. Na raiz do projeto, executar: `docker compose up --build`. 
+- Versão do docker compose utilizada: Docker Compose version v2.35.1 (para verificar utilize: `docker compose version` ou `docker-compose version`)
+- Obs: versões antigas do docker compose usavam o comando com hífen  `docker-compose up --build`
+3. O Docker irá compilar o projeto automaticamente e subir a API e o banco.
+4. A API estará disponível em: `http://localhost:8080/api` e a documentação em `http://localhost:8080/api/swagger-ui.html`
 
 ### Opção 2: Execução Local (Manual)
 1. Certifique-se de ter o MySQL rodando na porta `3307` e crie o banco `uninter_backend`.

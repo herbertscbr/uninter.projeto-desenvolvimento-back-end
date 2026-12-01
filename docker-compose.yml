@@ -6,24 +6,34 @@ services:
     container_name: raizes-nordeste-mysql
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: uninter_projeto_back-end
+      MYSQL_DATABASE: uninter_projeto_back_end
     ports:
       - "3307:3306" # Mantém a porta 3307 que está configurada no application.properties
     volumes:
       - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s  
 
   api:
-    build: .
-    container_name: raizes-nordeste-api
+    image: raizes-nordeste-api-backend:1.0
+    build:
+      context: .
+      dockerfile: dockerfile_maven_java17.dockerfile # o . pegaria o arquivo dockerfile da raiz do diretório
+    container_name: raizes-nordeste-api-backend
     ports:
       - "8080:8080"
     environment:
       # Sobrescreve a URL do banco para apontar para o container 'db'
-      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/uninter_backend?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/uninter_projeto_back_end?allowPublicKeyRetrieval=true&useSSL=false
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: root
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
 volumes:
   mysql_data:
