@@ -54,7 +54,7 @@ Com a aplicação rodando, acesse o Swagger para visualizar e testar todos os en
 
 
 ## 🧪 Testes (Postman)
-A coleção de serviços Rest está disponível no arquivo `docs/swagger/Uninter-ADS-Projeto BackEnd.postman_collection`. 
+A coleção de serviços Rest está disponível no arquivo [docs/swagger/Uninter-ADS-Projeto-BackEnd.postman_collection.json](docs/swagger/Uninter-ADS-Projeto-BackEnd.postman_collection.json) 
 Esta coleção de serviços contam com os cenários de "testes positivos e negativos", conforme um dos requisitos descritos para este trabalho.
 
 
