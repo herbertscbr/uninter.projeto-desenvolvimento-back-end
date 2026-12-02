@@ -28,7 +28,13 @@ Certifique-se de ter o Docker e o Docker Compose instalados.
 - Versão do docker compose utilizada: Docker Compose version v2.35.1 (para verificar utilize: `docker compose version` ou `docker-compose version`)
 - Obs: versões antigas do docker compose usavam o comando com hífen  `docker-compose up --build`
 3. O Docker irá compilar o projeto automaticamente e subir a API e o banco.
+-  para verificar se o banco 'uninter_projeto_back_end' foi criado: `docker exec -it raizes-nordeste-mysql mysql -uroot -proot -e "SHOW DATABASES;`"
+- em caso de problemas, analise e execute:
+   - `docker compose down`   : remove os containers, mas preserva os dados do volume.
+   - `docker compose down -v`: remove os containers e os volumes, apagando os dados persistidos.
+   - `docker compose up --build`: reconstrói novamente a imagem da API e inicia os serviços.
 4. A API estará disponível em: `http://localhost:8080/api` e a documentação em `http://localhost:8080/api/swagger-ui.html`
+
 
 ### Opção 2: Execução Local (Manual)
 1. Certifique-se de ter o MySQL rodando na porta `3307` e crie o banco `uninter_backend`.
@@ -36,24 +42,24 @@ Certifique-se de ter o Docker e o Docker Compose instalados.
 3. Rode a aplicação pela sua IDE ou via terminal: `mvn spring-boot:run`
 
 
-## 🔑 Acesso Inicial (Seed)
+### 🔑 Acesso Inicial (Seed)
 Ao iniciar a aplicação pela primeira vez, um usuário administrador é criado automaticamente para facilitar os testes:
 * **E-mail:** admin@raizes.com
 * **Senha:** admin123
 Este usuário e senha deve ser utilizado na rota /api/auth/login, que está disponível no swagger
 
 
-## 📖 Documentação da API (Swagger)
+### 📖 Documentação da API (Swagger)
 Com a aplicação rodando, acesse o Swagger para visualizar e testar todos os endpoints:
 * URL: `http://localhost:8080/api/swagger-ui.html`
 
 
-## 🧪 Testes (Postman)
+### 🧪 Testes (Postman)
 A coleção de serviços Rest está disponível no arquivo `docs/swagger/Uninter-ADS-Projeto BackEnd.postman_collection`. 
 Esta coleção de serviços contam com os cenários de "testes positivos e negativos", conforme um dos requisitos descritos para este trabalho.
 
 
-## 📌 Principais Funcionalidades
+### 📌 Principais Funcionalidades
 * **Autenticação:** Login com JWT e controle de acesso por perfis (ADMIN, CLIENTE, COZINHA).
 * **Multicanalidade:** Registro da origem do pedido (APP, TOTEM, BALCAO, PICKUP, WEB).
 * **Pedidos e Pagamentos:** Fluxo completo com integração a gateway de pagamento simulado (Mock) e rollback de estoque em caso de recusa.
@@ -61,12 +67,12 @@ Esta coleção de serviços contam com os cenários de "testes positivos e negat
 * **Fidelização:** Acúmulo e resgate de pontos.
 * **Auditoria:** Registro de ações sensíveis em banco de dados.
 
-## 👨‍💻 Autor
+### 👨‍💻 Autor
 Herbert Souza
 
 
 
-## Padrões: 
+### Padrões: 
   - <b>Observações sobre os <i>Design Patterns</i> deste projeto</b>: 
     - seguindo o padrão DDD
     - o básico sobre os controllers e servicess: os Controllers lidam com DTO's, já as Services lidam com as Entidades.
