@@ -54,6 +54,19 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST,   "/produtos/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT,    "/produtos/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/produtos/**").hasRole("ADMIN")
+
+                        // NOVO: Apenas ADMIN ou GERENTE podem movimentar estoque
+                        .requestMatchers(HttpMethod.POST, "/estoques/**").hasAnyRole("ADMIN", "GERENTE")
+
+
+                        // Protegendo Unidades
+                        .requestMatchers(HttpMethod.POST, "/unidades/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/unidades/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/unidades/**").hasRole("ADMIN")
+
+                        // Protegendo Usuários (apenas Admin gerencia, mas o próprio usuário pode ver seus dados)
+                        .requestMatchers(HttpMethod.POST, "/usuarios/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/usuarios/**").hasRole("ADMIN")
                         
                         // Qualquer outra rota que não foi listada acima exige "ao menos" um token válido, não importando qual a 'ROLE'
                         .anyRequest().authenticated()
