@@ -41,18 +41,40 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(erro);
     }
 
-    // 2. ERROS DE CONVERSÃO DE JSON/ENUM - Ex: digitar "TOTEM_ERRADO" no canalPedido
-    // //TODO: verificar. Está caindo aqui em outros casos.
+    // 2. ERROS DE LEITURA DO JSON (Sintaxe, Tipos ou Enums inválidos) 
+    // Ex: digitar "TOTEM_ERRADO" no canalPedido
+    // método trocado de nome (era handleEnumValidation)
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<ErroPadrao> handleEnumValidation(HttpMessageNotReadableException ex) {
+    public ResponseEntity<ErroPadrao> handleJsonParseException(HttpMessageNotReadableException ex) {
+        // Mensagem genérica e amigável
+        String mensagemAmigavel = "Erro na leitura do JSON. Verifique se a sintaxe está correta e se os valores enviados (Enums, Datas, Números) são válidos.";
+        
+        // O detalhe técnico (útil para o desenvolvedor no Postman)
+        String detalheTecnico = ex.getMostSpecificCause().getMessage();
+        
         ErroPadrao erro = new ErroPadrao(
                 LocalDateTime.now(),
                 HttpStatus.BAD_REQUEST.value(),
-                "Valor inválido enviado. Verifique se o CanalPedido ou Status estão corretos.",
-                List.of(ex.getMostSpecificCause().getMessage())
+                mensagemAmigavel,
+                List.of(detalheTecnico)
         );
         return ResponseEntity.badRequest().body(erro);
     }
+
+
+    // 6. ERROS DE CONVERSÃO DE PARÂMETROS DA URL (Ex: ?canalPedido=APPs)
+    @ExceptionHandler(org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErroPadrao> handleTypeMismatchException(org.springframework.web.method.annotation.MethodArgumentTypeMismatchException ex) {
+        ErroPadrao erro = new ErroPadrao(
+                LocalDateTime.now(),
+                HttpStatus.BAD_REQUEST.value(),
+                "Valor inválido para o parâmetro '" + ex.getName() + "'. Verifique na documentação da API os valores aceitos.",
+                List.of("Valor recebido: " + ex.getValue())
+        );
+        return ResponseEntity.badRequest().body(erro);
+    }
+
+
 
     // 3. REGRAS DE NEGÓCIO (RuntimeException) - Ex: "Produto não encontrado"
     @ExceptionHandler(RuntimeException.class)
