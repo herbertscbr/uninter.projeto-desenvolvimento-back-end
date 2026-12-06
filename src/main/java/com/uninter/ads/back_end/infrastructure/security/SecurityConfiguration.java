@@ -67,6 +67,9 @@ public class SecurityConfiguration {
                         // Protegendo Usuários (apenas Admin gerencia, mas o próprio usuário pode ver seus dados)
                         .requestMatchers(HttpMethod.POST, "/usuarios/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/usuarios/**").hasRole("ADMIN")
+
+                        // Apenas perfis operacionais podem listar todos os pedidos
+                        .requestMatchers(HttpMethod.GET, "/pedidos/**").hasAnyRole("ADMIN", "GERENTE", "ATENDENTE", "COZINHA")
                         
                         // Qualquer outra rota que não foi listada acima exige "ao menos" um token válido, não importando qual a 'ROLE'
                         .anyRequest().authenticated()
