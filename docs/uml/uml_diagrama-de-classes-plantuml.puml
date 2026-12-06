@@ -127,7 +127,7 @@ class Unidade {
   +Unidade(nome: String, endereco: String)
 }
 
-
+' Relacionamentos originais gerados pelo UML Generator:
 ' Pagamento *-- Pedido
 ' Pedido *-- Usuario
 ' Pedido *-- Unidade
